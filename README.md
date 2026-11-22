@@ -25,9 +25,9 @@ run time. This repository carries `pipeline/products.toml` and its publish
 workflow, and nothing else executable. Each run publishes to GitHub Pages and
 to Cloudflare R2 from one build. Related repositories: `orb-satellite-viirs-repo` (the ORB lab's VIIRS products) and `pace-satellite-repo`, set up the same day.
 
-**Which document gets what, and what "update docs" means across all
-twenty-four repositories, is the doctrine block at the top of `CLAUDE.md`**: the
-same text in all twenty-four, held equal by the site's `check:docs`.
+**Which document gets what, and what "update docs" means across every
+repository of this project, is the doctrine block at the top of `CLAUDE.md`**: the
+same text in each, held equal by the site's `check:docs`.
 
 ## Structure
 
