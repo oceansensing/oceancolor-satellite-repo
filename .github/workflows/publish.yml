@@ -1,5 +1,5 @@
 # Publish this repository's data: built by the ocean map's pipeline, which keeps its documentation.
-# Secrets: PIPELINES_DEPLOY_KEY, R2_ACCESS_KEY_ID, R2_ENDPOINT, R2_SECRET_ACCESS_KEY.
+# Secrets: EARTHDATA_PASSWORD, EARTHDATA_USERNAME, PIPELINES_DEPLOY_KEY, R2_ACCESS_KEY_ID, R2_ENDPOINT, R2_SECRET_ACCESS_KEY.
 
 name: Publish
 
@@ -10,6 +10,8 @@ on:
         description: 'Rebuild even if the probe says the tree is current'
         type: boolean
         default: false
+  # schedule:
+  #   - cron: '47 2,8,14,20 * * *'
 
 permissions: {}
 
@@ -20,7 +22,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
     outputs:
@@ -56,9 +58,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - name: Install what the fetcher needs
+        run: pip install --no-cache-dir -r site/scripts/requirements-pace.txt
       - name: Unit-test the orchestrator
         working-directory: site
         run: python3 pipeline/test_orchestrate.py
+      - name: Self-test fetch-viirs.py
+        run: python3 site/scripts/fetch-viirs.py --self-test
       - name: Seed the stage from the last publish
         env:
           PIPELINE_ROOT: ${{ github.workspace }}
@@ -68,16 +74,50 @@ jobs:
         env:
           PIPELINE_ROOT: ${{ github.workspace }}
         run: python3 site/pipeline/orchestrate.py plan --mode full
+      - name: Restore chl-noaa20 tiles
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ steps.plan.outputs.cache-paths-chl-noaa20-tiles }}
+          key: ${{ steps.plan.outputs.cache-key-chl-noaa20-tiles }}
+          restore-keys: ${{ steps.plan.outputs.cache-held-chl-noaa20-tiles }}
+      - name: Restore chlanom-noaa20 tiles
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ steps.plan.outputs.cache-paths-chlanom-noaa20-tiles }}
+          key: ${{ steps.plan.outputs.cache-key-chlanom-noaa20-tiles }}
+          restore-keys: ${{ steps.plan.outputs.cache-held-chlanom-noaa20-tiles }}
       - name: Fetch, validate, assemble
         id: run
         env:
           PIPELINE_ROOT: ${{ github.workspace }}
+          EARTHDATA_USERNAME: ${{ secrets.EARTHDATA_USERNAME }}
+          EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
         run: python3 site/pipeline/orchestrate.py run
+      - name: Save chl-noaa20 tiles
+        if: steps.run.outputs.built-chl-noaa20-tiles == 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ steps.plan.outputs.cache-paths-chl-noaa20-tiles }}
+          key: ${{ steps.plan.outputs.cache-key-chl-noaa20-tiles }}
+      - name: Save chlanom-noaa20 tiles
+        if: steps.run.outputs.built-chlanom-noaa20-tiles == 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ steps.plan.outputs.cache-paths-chlanom-noaa20-tiles }}
+          key: ${{ steps.plan.outputs.cache-key-chlanom-noaa20-tiles }}
       - name: Upload the site
         if: steps.run.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: out
+
+      - name: Upload the second tree
+        if: steps.run.outputs.deploy == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: r2-only
+          path: out-r2
+          retention-days: 1
       - name: Upload the branch content
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -120,7 +160,7 @@ jobs:
     needs: build
     if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
@@ -129,13 +169,21 @@ jobs:
         with:
           repository: truedichotomy/ocean-backend
           path: code
-          sparse-checkout: pipeline
+          sparse-checkout: |
+            pipeline
+            scripts
           ssh-key: ${{ secrets.PIPELINES_DEPLOY_KEY }}
       - name: Download the built site
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: github-pages
           path: pages
+
+      - name: Download the second tree
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: r2-only
+          path: r2-only
       - name: Test the publish script
         run: python3 code/pipeline/test_publish_r2.py
       - name: Publish to storage
@@ -148,4 +196,4 @@ jobs:
         run: |
           mkdir site
           tar -xf pages/artifact.tar -C site
-          python3 code/pipeline/publish_r2.py site "$GITHUB_REPOSITORY"
+          python3 code/pipeline/publish_r2.py site "$GITHUB_REPOSITORY" --with r2-only
