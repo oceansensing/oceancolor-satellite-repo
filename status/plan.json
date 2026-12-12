@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "generated": "2026-12-12T08:52:06Z",
+ "mode": "full",
+ "products": {
+  "chl-noaa20": {
+   "tile_key": "v1-chl-noaa20-20261210"
+  },
+  "chlanom-noaa20": {
+   "tile_key": "",
+   "held_key": "v1-chlanom-noaa20-20261208"
+  }
+ }
+}

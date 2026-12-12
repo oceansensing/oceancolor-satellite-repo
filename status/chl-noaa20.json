@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "product": "chl-noaa20",
+ "title": "NOAA-20 VIIRS chlorophyll-a, day and 8-day mean",
+ "fate": "fresh",
+ "reason": null,
+ "checked": "2026-12-12T09:03:32Z",
+ "updated": "2026-12-11T14:52:34Z",
+ "hour": "2026-12-10T00:00:00Z",
+ "modelRun": null,
+ "source": "NASA OB.DAAC, NOAA-20 VIIRS",
+ "hours": [
+  "2026-12-10T00:00:00Z"
+ ],
+ "files": {
+  "chl-noaa20-8d-age.json": {
+   "bytes": 3982935,
+   "sha256": "4a9f4751d6e0efc10c6404db1179532feee7fd000b58d7255149aeab01775818"
+  },
+  "chl-noaa20-8d.json": {
+   "bytes": 5318818,
+   "sha256": "dd6e4289052fe629131878387e09c20d66db6f9e9d116a935256584417781110"
+  },
+  "chl-noaa20.json": {
+   "bytes": 5229815,
+   "sha256": "8baa6a1f3857486c9814aa1b6aed3491e35a5fc45d19cc7fc417bfe23464f7d3"
+  }
+ },
+ "tiles": {
+  "tiles-chl-noaa20": {
+   "state": "kept",
+   "reason": null
+  },
+  "tiles-chl-noaa20-8d": {
+   "state": "kept",
+   "reason": null
+  },
+  "tiles-chl-noaa20-8d-age": {
+   "state": "kept",
+   "reason": null
+  }
+ }
+}
