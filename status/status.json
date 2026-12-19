@@ -1,0 +1,62 @@
+{
+ "schema": 2,
+ "contract": 1,
+ "generated": "2026-12-19T14:55:48Z",
+ "mode": "full",
+ "run": {
+  "id": "50501132094",
+  "url": "https://github.com/oceansensing/oceancolor-satellite-repo/actions/runs/50501132094"
+ },
+ "schedule": {
+  "crons": [
+   "47 2,8,14,20 * * *"
+  ],
+  "longestGapHours": 6.0
+ },
+ "products": {
+  "chl-noaa20": {
+   "title": "NOAA-20 VIIRS chlorophyll-a, day and 8-day mean",
+   "roots": [
+    "chl-noaa20.json",
+    "chl-noaa20-8d.json",
+    "chl-noaa20-8d-age.json"
+   ],
+   "fate": "fresh",
+   "reason": null,
+   "checked": "2026-12-19T14:55:48Z",
+   "updated": "2026-12-19T14:55:48Z",
+   "hour": "2026-12-18T00:00:00Z",
+   "modelRun": null,
+   "source": "NASA OB.DAAC, NOAA-20 VIIRS",
+   "hours": [
+    "2026-12-18T00:00:00Z"
+   ],
+   "stale": false,
+   "staleCause": null,
+   "ageHours": 38.93,
+   "nearestOffsetHours": 38.93
+  },
+  "chlanom-noaa20": {
+   "title": "NOAA-20 VIIRS chlorophyll-a anomaly, day and 8-day mean",
+   "roots": [
+    "chlanom-noaa20.json",
+    "chlanom-noaa20-8d.json",
+    "chlanom-noaa20-8d-age.json"
+   ],
+   "fate": "fresh",
+   "reason": null,
+   "checked": "2026-12-19T14:55:48Z",
+   "updated": "2026-12-19T08:52:20Z",
+   "hour": "2026-12-16T00:00:00Z",
+   "modelRun": null,
+   "source": "NOAA CoastWatch, NOAA-20 VIIRS",
+   "hours": [
+    "2026-12-16T00:00:00Z"
+   ],
+   "stale": false,
+   "staleCause": null,
+   "ageHours": 86.93,
+   "nearestOffsetHours": 86.93
+  }
+ }
+}
