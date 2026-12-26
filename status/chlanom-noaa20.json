@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "product": "chlanom-noaa20",
+ "title": "NOAA-20 VIIRS chlorophyll-a anomaly, day and 8-day mean",
+ "fate": "fresh",
+ "reason": null,
+ "checked": "2026-12-26T20:52:01Z",
+ "began": "2026-12-26T20:51:52Z",
+ "updated": "2026-12-26T08:52:59Z",
+ "hour": "2026-12-23T00:00:00Z",
+ "modelRun": null,
+ "source": "NOAA CoastWatch, NOAA-20 VIIRS",
+ "hours": [
+  "2026-12-23T00:00:00Z"
+ ],
+ "files": {
+  "chlanom-noaa20-8d-age.json": {
+   "bytes": 4165165,
+   "sha256": "0a4ce5ddd842e678d725779f004588ddd72a0aed335f1e93adfd1e4f558ae821"
+  },
+  "chlanom-noaa20-8d.json": {
+   "bytes": 5630182,
+   "sha256": "82f023c5438131123839f7bbc066c85324ba32423dc0eecbccae384ab7b9e2d0"
+  },
+  "chlanom-noaa20.json": {
+   "bytes": 5302015,
+   "sha256": "588f810caf369690b07f585657c285c0b58824e439629f06b313d12e9989e803"
+  }
+ },
+ "tiles": {
+  "tiles-chlanom-noaa20": {
+   "state": "kept",
+   "reason": null
+  },
+  "tiles-chlanom-noaa20-8d": {
+   "state": "kept",
+   "reason": null
+  },
+  "tiles-chlanom-noaa20-8d-age": {
+   "state": "kept",
+   "reason": null
+  }
+ }
+}

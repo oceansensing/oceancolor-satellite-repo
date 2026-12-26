@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "generated": "2026-12-26T20:52:01Z",
+ "mode": "full",
+ "fates": {
+  "chl-noaa20": "fresh",
+  "chlanom-noaa20": "fresh"
+ },
+ "reasons": {},
+ "built": {},
+ "withheld": {
+  "chl-noaa20": {},
+  "chlanom-noaa20": {}
+ },
+ "deploy": true,
+ "notes": [],
+ "behind": [],
+ "tile_keys": {
+  "chl-noaa20": "v1-chl-noaa20-20261225",
+  "chlanom-noaa20": "v1-chlanom-noaa20-20261223"
+ }
+}
